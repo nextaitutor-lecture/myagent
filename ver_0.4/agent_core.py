@@ -46,9 +46,6 @@ def ask_llm(goal, current_state, available_actions, history=None):
   }
 
   context_input =json.dumps(context, ensure_ascii=False)
-  
-  print("===== LLM에 전달하는 Context =====")    
-  print(context_input)
 
   response = client.responses.create(
       model="gpt-5.6",    

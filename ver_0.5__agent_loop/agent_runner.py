@@ -59,12 +59,12 @@ def step(goal, current_state, available_actions, history):
         "result": result,   # 도구가 반환한 실행 결과
     }
     
-def run(goal, max_steps=5):
+def run(goal, max_steps=8):
     """step()을 반복 호출하고 종료 결과를 반환합니다.
     
     Args:
         goal (str): 사용자가 달성하려는 목표
-        max_steps (int): 최대 판단 횟수. 기본값은 5.
+        max_steps (int): 최대 판단 횟수. 기본값은 8.
     
     Returns:
         dict: 종료 상태(status), 종료 이유(reason),
@@ -115,7 +115,7 @@ def run(goal, max_steps=5):
         # 3. 선택한 행동이 없으면 종료 상태를 정하고 반복을 끝냅니다.
         if decision["action"] is None:
             # LLM이 종료를 선택한 경우
-            reson = decision["reason"]
+            reason = decision["reason"]
             
             if current_state["transport_status"] == "available":
                 status = "SUCCESS"
