@@ -13,3 +13,6 @@ wheels/
 .env
 .env.*
 !.env.example
+
+# HITL runtime checkpoints
+/ver_0.6_hitl/checkpoints/**/*.json
